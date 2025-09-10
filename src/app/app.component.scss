@@ -1,3 +1,84 @@
+@keyframes leftToRight{
+  from{
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to{
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.animation-leftToRight{
+  animation: leftToRight 5s ease;
+}
+
+@keyframes topToBottom{
+  from{
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to{
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.animation-topToBottom{
+  animation: topToBottom 10s ease forwards;
+  animation-timeline: view();
+  animation-range: entry 20% cover 50%;
+}
+
+@keyframes appear{
+  from{
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
+}
+
+.animation-appear{
+  animation: appear 5s ease;
+  animation-timeline: view();
+  
+}
+
+@keyframes floatUp{
+  from{
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animation-floatUp{
+  animation: floatUp 3s ease;
+}
+
+@keyframes floatDown{
+  from{
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animation-floatDown{
+  animation: floatDown ease;
+  animation-timeline: view();
+}
+
+
 
 
 :host {
@@ -8,41 +89,430 @@
 
 .block {
     width: 100%;
-    height: 900px;
+    height: 600px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
+
+
+
 
 .welcome-block {
     background-color: #002f69;
+    display: flex;
+    color: white;
+    padding: 80px 0px;
+    justify-content: space-between;
+    gap: 60px;
+
 
     .building-wrapper {
+        flex: 1;
         height: 100%;
         display: flex;
-        align-items: center;
-        justify-content: space-around;
+        justify-content: center;
+        
+        .frame-blue, .frame-white{
+          display: block;
+          height: 500px;
+          width: 25px;
+          animation: appear 5s ease;
+        }
+
+        .frame-blue{
+          background-color: #0076d6;
+        }
+
+        .frame-white{
+          background-color: white;
+        }
 
         .building-picture {
+            height:100%; 
+            width:100%;
             max-width: 500px;
             max-height: 500px;
             background-size: cover;
         }
     }
 
+    .welcome-block-button{
+        padding:20px;
+        background-color: azure;
+        font-weight: bold;
+        color: #002f69;
+        border: none;
+    }
+
+
+    .welcome-right-part {
+      flex: 1;
+      padding-top: 100px;
+      
+
+      .welcome-logo {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+
+        .welcome-logo-icon {
+          img{
+            width:40px;
+            height: 40px;
+          }
+        }
+
+        .welcome-logo-text {
+          font-size: 40px;
+          font-weight: 500;
+          color: #e6eefc;
+        }
+      }
+
+    .welcome-title {
+      font-size: 50px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+  }
 }
+
+.about-block{
+    max-width: 80%;
+    padding-top: 150px;
+    margin: auto;
+
+    hr{
+      background-color:#002f69;
+      width:20%;
+      height: 2px;
+      margin-left: 0px;
+    }
+
+    .about-block-title{
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #0d2d66;
+      font-size: 50px;
+    }
+
+    .about-block-text {
+      font-size: 25px;
+      color: #0d2d66;
+      max-width: 600px;
+      margin-left: 50%;
+    }
+}
+
+
+
+
+.features-block {
+    background-color: #0087ff;
+    color: white;
+    text-align: center;   
+    
+    
+    .features-block-title{
+        max-width: 70%;
+        margin: auto;
+        padding-top: 100px;
+        font-size: 45px;
+        font-weight: bold;
+    } 
+
+    .features-block-text{
+      margin: auto;
+      margin-top: 20px;
+      max-width: 50%;
+      font-size: 15px;
+    }
+
+    .features {
+      max-width: 70%;
+      margin:auto;
+      display: flex;
+      margin-top: 40px;
+    }
+
+    .feature-box {
+      background-color: #fff;
+      color: #1a1a1a;
+      padding: 20px;
+      width: 20%;
+      margin:auto;
+      height:150px;
+      max-width: 150px;
+      gap:5%;
+      text-align: center;
+    }
+
+    .feature-title {
+      margin-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #0d2d66;
+    }
+
+    .feature-icon {
+      img{
+        width:110px;
+        height: 80px;
+      }
+    }
+
+}
+
+
+
 
 .services-block {
-    background-color: #0087ff;
+  background-color: #0a3d78;
+  color: #fff;
+  padding-top: 100px;
+  text-align: center;
 
-    .building-wrapper {
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
 
-        .building-picture {
-            max-width: 500px;
-            max-height: 500px;
-            background-size: cover;
-        }
+   .services-list {
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+
+    .services-block-title {
+      margin-top: 50px;
+      font-size: 45px;
+      width: 400px;
+      margin-bottom: 15px;
+      text-align: left;
     }
 
+    .services-block-subtitle {
+      margin: 0 auto 40px;
+      font-size: 20px;
+      text-align: left;
+    }
+    
+      .item1{
+        margin-top: 150px;
+        img{
+
+          height: 300px;
+          width:250px;
+        }
+      }
+      .item2{
+        margin-top: 100px;
+        img{
+          height: 350px;
+          width:250px;
+        }
+      }
+      .item3{
+        margin-top: 50px;
+        img{
+          height: 400px;
+          width:250px;
+        }
+      }
+
+    .services-item {
+      text-align: center;
+      max-width: 250px;
+
+
+      img{
+        display: block;
+      }
+      h3 {
+        margin-top: 15px;
+        font-size: 25px;
+      }
+
+      .frame-blue, .frame-white{
+        height: 25px;
+        margin:0;
+      }
+      .frame-white{
+        background-color: white;
+      }
+      .frame-blue{
+        background-color: #0076d6;
+      }
+    }
+  }
 }
+
+
+
+.stats-block {
+  padding: 50px 0;
+  background: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  color:#0a3d78;
+    .stat-item {
+      flex: 1;
+      padding: 200px 100px;
+      background: #e6e6e6;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;    
+
+      &.highlight {
+        background: #1e90ff;
+        color: #fff;
+      }
+
+      &.dark {
+        background: #0a3d78;
+        color: #0076d6;
+      }
+
+      span{
+        font-size: 40px;
+        font-weight: bold;
+      }
+      
+    }
+  
+}
+
+
+
+
+
+
+
+.testimonials-block {
+  padding: 60px 50px;
+  background: #eeeef0;
+  color: #002f69;
+
+  .section-title {
+    text-align: left;
+    font-size: 35px;
+    margin-bottom: 40px;
+  }
+
+  .testimonials-list {
+    display: flex;
+    gap: 100px;
+    justify-content: center;
+    text-align: left;
+
+    .testimonial {
+      flex: 1;
+      padding: 50px;
+      max-width: 300px;
+
+      hr{
+        height: 2px;
+        width: 100px;
+        margin-left: 0;
+        background-color: #002f69;
+      }
+
+      p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      h4 {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #0a3d78;
+      }
+    }
+  }
+}
+
+
+
+
+.contact-block {
+  background: #0a3d78;
+  color: #fff;
+  padding: 100px 150px;
+
+  .contact-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+  }
+
+  .contact-left {
+    flex: 1;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+
+      .logo-icon {
+        img{
+          width:40px;
+          height: 40px;
+        }
+      }
+
+      .logo-text {
+        font-size: 30px;
+        font-weight: 500;
+      }
+    }
+
+    .frame-white, .frame-blue {
+      width:500px;
+      height: 25px;
+    }
+    .frame-white{
+      background-color: white;
+    }
+
+    .frame-blue {
+      background-color: #007bff;
+
+    }
+    img {
+      display: block;
+      max-width: 500px;
+      height: auto;
+    }
+  }
+
+  .contact-right {
+    flex: 1;
+    font-size: 20px;
+
+    .section-title {
+      font-size: 30px;
+      margin: 0;
+    }
+
+    h3 {
+      font-size: 25px;
+      margin: 20px 0 10px;
+      font-weight: bold;
+    }
+
+    .social-icons {
+      margin-top: 10px;
+      display: flex;
+
+      a {
+        img{
+          padding:0;
+          margin: 0;
+          width: 50px;
+          height: 40px;
+        }
+      }
+    }
+  }
+}
+
